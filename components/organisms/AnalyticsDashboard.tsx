@@ -82,7 +82,7 @@ export default function AnalyticsDashboard() {
     new Set(papers.map((p) => p.researchDomain))
   ).sort();
   const stackedBarData = domains.map((domain) => {
-    const counts: Record<string, number> = { domain };
+    const counts: Record<string, string | number> = { domain };
     STAGE_ORDER.forEach((stage) => {
       counts[stage] =
         papers.filter(
