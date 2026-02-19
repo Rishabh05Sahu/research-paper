@@ -6,11 +6,13 @@ if (!MONGODB_URI) {
   throw new Error("Please define MONGODB_URI");
 }
 
+type MongooseConnection = typeof mongoose;
+
 declare global {
   // eslint-disable-next-line no-var
   var mongoose: {
-    conn: typeof mongoose | null;
-    promise: Promise<typeof mongoose> | null;
+    conn: MongooseConnection | null;
+    promise: Promise<MongooseConnection> | null;
   };
 }
 
